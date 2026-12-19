@@ -1,20 +1,25 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# DEAD LAGOON website
 
-# Run and deploy your AI Studio app
+The official static website for DEAD LAGOON, built with React, TypeScript, and Vite.
 
-This contains everything you need to run your app locally.
+## Local development
 
-View your app in AI Studio: https://ai.studio/apps/87c8280c-ca60-4b2b-ab9a-77dde51a15d9
+Requires Node.js 22 or later.
 
-## Run Locally
+```sh
+npm ci
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+## Build and checks
 
+```sh
+npm run lint
+npm run build
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+GitHub Actions deploys the built `dist/` directory to GitHub Pages on pushes to
+`main`. The public website uses the `/dead-lagoon-site/` base path.
+
+This static site does not call Gemini or require an API key. Do not place API
+keys in client-side code or publish them in this repository.

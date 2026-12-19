@@ -1,21 +1,23 @@
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 export const SUPPLIED_ASSETS = {
-  logo: '/assets/aistudio/Logo_512_512_bf0dc3de.png',
-  gameplayHex: '/assets/aistudio/_________24c3921f.png',
+  logo: publicAsset('assets/aistudio/Logo_512_512_bf0dc3de.png'),
+  gameplayHex: publicAsset('assets/aistudio/_________24c3921f.png'),
   weapons: {
-    rocket: '/assets/aistudio/Rocket_2673a0ae.png',
-    torpedo: '/assets/aistudio/Torpedo_71d67dd3.png',
-    mine: '/assets/aistudio/Mine_27bd4d5d.png',
+    rocket: publicAsset('assets/aistudio/Rocket_2673a0ae.png'),
+    torpedo: publicAsset('assets/aistudio/Torpedo_71d67dd3.png'),
+    mine: publicAsset('assets/aistudio/Mine_27bd4d5d.png'),
   },
   ships: {
-    A1: '/assets/aistudio/A1_b8b7c59d.png',
-    B1: '/assets/aistudio/B1_be92268d.png',
-    B2: '/assets/aistudio/B2_473f401f.png',
-    C1: '/assets/aistudio/C1_d72b3520.png',
-    C2: '/assets/aistudio/C2_6ac1c87a.png',
-    D1: '/assets/aistudio/D1_4eaeaf4c.png',
-    D2: '/assets/aistudio/D2_401cb047.png',
-    E1: '/assets/aistudio/E1_32833bc9.png',
-    E2: '/assets/aistudio/E2_f05ab380.png',
+    A1: publicAsset('assets/aistudio/A1_b8b7c59d.png'),
+    B1: publicAsset('assets/aistudio/B1_be92268d.png'),
+    B2: publicAsset('assets/aistudio/B2_473f401f.png'),
+    C1: publicAsset('assets/aistudio/C1_d72b3520.png'),
+    C2: publicAsset('assets/aistudio/C2_6ac1c87a.png'),
+    D1: publicAsset('assets/aistudio/D1_4eaeaf4c.png'),
+    D2: publicAsset('assets/aistudio/D2_401cb047.png'),
+    E1: publicAsset('assets/aistudio/E1_32833bc9.png'),
+    E2: publicAsset('assets/aistudio/E2_f05ab380.png'),
   },
   gameplayVideo: {
     youtubeId: 'bXLs3OAeHHM',
@@ -24,8 +26,8 @@ export const SUPPLIED_ASSETS = {
   },
   promoVideo: {
     videoId: '7720615211757079814',
-    localMp4: '/assets/dead_lagoon_promo.mp4',
-    poster: '/assets/dead_lagoon_poster.jpg',
+    localMp4: publicAsset('assets/dead_lagoon_promo.mp4'),
+    poster: publicAsset('assets/dead_lagoon_poster.jpg'),
     shareUrl:
       'https://www.tiktok.com/@andriyliashkevic/video/7720615211757079814?is_from_webapp=1&sender_device=pc',
     embedUrl:
