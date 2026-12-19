@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #0e1217;
+    --bg-surface: #151b23;
+    --bg-elevated: #1c242f;
+    --border-hairline: rgba(226, 238, 250, 0.11);
+    --border-strong: rgba(56, 189, 248, 0.45);
+    --text-primary: #eef3f8;
+    --text-secondary: #b8c7d9;
+    --text-muted: #8a9cb0;
+    --accent-blue: #38bdf8;
+    --accent-blue-bright: #7dd3fc;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: "Oswald", sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hangar-grid {
+  background-color: #10161e;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 55% at 50% 45%, rgba(56, 189, 248, 0.14), transparent 72%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+}
+
+@keyframes subtle-drift {
+  0%,
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.05) translate3d(-0.5%, -0.35%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: subtle-drift 26s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

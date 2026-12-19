@@ -1,0 +1,6 @@
+{
+  "name": "DEAD LAGOON",
+  "description": "Turn-based tactical multiplayer submarine combat game for 2–6 players on a hexagonal battlefield.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
