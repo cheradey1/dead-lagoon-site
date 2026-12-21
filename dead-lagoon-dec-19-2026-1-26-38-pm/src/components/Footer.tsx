@@ -92,13 +92,12 @@ export function Footer({ onOpenLegal, onOpenStatusNotice }: FooterProps) {
             </h4>
             <ul className="space-y-2.5 text-sm text-[#8A9CB0]">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenLegal('privacy')}
+                <a
+                  href={`${import.meta.env.BASE_URL}privacy.html`}
                   className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left"
                 >
                   Privacy Policy
-                </button>
+                </a>
               </li>
               <li>
                 <button
