@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroConcepts } from './components/HeroConcepts';
 import { GameOverviewSection } from './components/GameOverviewSection';
@@ -10,23 +10,69 @@ import { ShopSection } from './components/ShopSection';
 import { MediaSection } from './components/MediaSection';
 import { DownloadSection } from './components/DownloadSection';
 import { FaqSection } from './components/FaqSection';
-import { Footer, LegalDocKey } from './components/Footer';
+import { Footer } from './components/Footer';
 import { LightboxModal, ReaderModal, StatusModal, TrailerModal } from './components/Modals';
 import { IdleFrostOverlay } from './components/IdleFrostOverlay';
 import { GalleryMediaItem, NewsItem } from './data/gameContent';
+import {
+  AccountDeletionPage,
+  LegalRoute,
+  PrivacyPolicyPage,
+  SupportPage,
+  TermsPage,
+} from './components/LegalPages';
+import { LeaderboardPage } from './components/LeaderboardPage';
+
+const LEGAL_ROUTES: LegalRoute[] = [
+  'privacy-policy',
+  'terms-of-service',
+  'account-deletion',
+  'support',
+];
+
+function getLegalRoute(): LegalRoute | null {
+  const hash = window.location.hash.replace(/^#/, '');
+  return LEGAL_ROUTES.includes(hash as LegalRoute) ? (hash as LegalRoute) : null;
+}
 
 export default function App() {
   const [statusOpen, setStatusOpen] = useState(false);
   const [trailerOpen, setTrailerOpen] = useState(false);
   const [lightboxFrame, setLightboxFrame] = useState<GalleryMediaItem | null>(null);
   const [activeArticle, setActiveArticle] = useState<NewsItem | null>(null);
-  const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocKey | null>(null);
+  const [legalRoute, setLegalRoute] = useState<LegalRoute | null>(getLegalRoute);
+  const [leaderboardOpen, setLeaderboardOpen] = useState(
+    window.location.hash.replace(/^#/, '') === 'leaderboard',
+  );
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setLegalRoute(getLegalRoute());
+      setLeaderboardOpen(window.location.hash.replace(/^#/, '') === 'leaderboard');
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    if (legalRoute || leaderboardOpen) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [legalRoute, leaderboardOpen]);
 
   return (
     <div className="min-h-screen bg-[#0E1217] text-[#EEF3F8]">
       <Navbar onWatchTrailer={() => setTrailerOpen(true)} />
 
-      <main>
+      {legalRoute ? (
+        <>
+          {legalRoute === 'privacy-policy' && <PrivacyPolicyPage />}
+          {legalRoute === 'terms-of-service' && <TermsPage />}
+          {legalRoute === 'account-deletion' && <AccountDeletionPage />}
+          {legalRoute === 'support' && <SupportPage />}
+        </>
+      ) : leaderboardOpen ? (
+        <LeaderboardPage />
+      ) : (
+        <main id="top">
         {/* Hero Banner + Key Facts + 3-Card News & Status Strip */}
         <HeroConcepts
           onWatchTrailer={() => setTrailerOpen(true)}
@@ -59,12 +105,10 @@ export default function App() {
 
         {/* Frequently Asked Questions */}
         <FaqSection />
-      </main>
+        </main>
+      )}
 
-      <Footer
-        onOpenLegal={(doc) => setActiveLegalDoc(doc)}
-        onOpenStatusNotice={() => setStatusOpen(true)}
-      />
+      <Footer onOpenStatusNotice={() => setStatusOpen(true)} />
 
       <StatusModal open={statusOpen} onClose={() => setStatusOpen(false)} />
 
@@ -78,10 +122,8 @@ export default function App() {
 
       <ReaderModal
         article={activeArticle}
-        legalDoc={activeLegalDoc}
         onClose={() => {
           setActiveArticle(null);
-          setActiveLegalDoc(null);
         }}
       />
 
@@ -90,8 +132,7 @@ export default function App() {
           statusOpen ||
           trailerOpen ||
           Boolean(lightboxFrame) ||
-          Boolean(activeArticle) ||
-          Boolean(activeLegalDoc)
+          Boolean(activeArticle)
         }
       />
     </div>

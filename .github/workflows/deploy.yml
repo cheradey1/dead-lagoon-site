@@ -41,6 +41,8 @@ jobs:
 
       - name: Build site
         run: npm run build
+        env:
+          VITE_PROGRESSION_API_ORIGIN: ${{ vars.VITE_PROGRESSION_API_ORIGIN }}
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6

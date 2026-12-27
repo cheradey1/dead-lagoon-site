@@ -1,13 +1,10 @@
 import { DeadLagoonLogo } from './DeadLagoonLogo';
 
-export type LegalDocKey = 'privacy' | 'terms' | 'delete-account';
-
 interface FooterProps {
-  onOpenLegal: (doc: LegalDocKey) => void;
   onOpenStatusNotice: () => void;
 }
 
-export function Footer({ onOpenLegal, onOpenStatusNotice }: FooterProps) {
+export function Footer({ onOpenStatusNotice }: FooterProps) {
   return (
     <footer className="bg-[#0A0D11] border-t border-white/10 pt-14 pb-10">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
@@ -79,6 +76,11 @@ export function Footer({ onOpenLegal, onOpenStatusNotice }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a href="#leaderboard" className="hover:text-[#38BDF8] transition-colors">
+                  Global Leaderboard
+                </a>
+              </li>
+              <li>
                 <a href="#gallery" className="hover:text-[#38BDF8] transition-colors">
                   Media &amp; Trailer
                 </a>
@@ -93,29 +95,35 @@ export function Footer({ onOpenLegal, onOpenStatusNotice }: FooterProps) {
             <ul className="space-y-2.5 text-sm text-[#8A9CB0]">
               <li>
                 <a
-                  href={`${import.meta.env.BASE_URL}privacy.html`}
+                  href="#privacy-policy"
                   className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left"
                 >
                   Privacy Policy
                 </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenLegal('terms')}
+                <a
+                  href="#terms-of-service"
                   className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left"
                 >
                   Terms of Service
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenLegal('delete-account')}
+                <a
+                  href="#account-deletion"
                   className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left"
                 >
                   Delete Account
-                </button>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#support"
+                  className="hover:text-[#38BDF8] transition-colors cursor-pointer text-left"
+                >
+                  Support
+                </a>
               </li>
             </ul>
           </div>

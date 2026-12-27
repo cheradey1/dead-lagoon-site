@@ -10,6 +10,7 @@ const PRIMARY_NAV = [
   { label: 'Game', href: '#the-game' },
   { label: 'Fleet', href: '#submarine-fleet' },
   { label: 'Rules', href: '#game-rules' },
+  { label: 'Leaderboard', href: '#leaderboard' },
   { label: 'Media', href: '#gallery' },
   { label: 'News', href: '#news' },
 ];
@@ -24,6 +25,7 @@ const ALL_SECTIONS = [
   { label: 'Weapons', href: '#weapons' },
   { label: 'Multiplayer', href: '#multiplayer' },
   { label: 'Progression', href: '#progression' },
+  { label: 'Leaderboard', href: '#leaderboard' },
   { label: 'Shop', href: '#shop' },
   { label: 'Gallery & Trailer', href: '#gallery' },
   { label: 'FAQ', href: '#faq' },
