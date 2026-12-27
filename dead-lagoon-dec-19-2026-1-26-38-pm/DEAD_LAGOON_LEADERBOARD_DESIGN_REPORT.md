@@ -73,4 +73,6 @@ The page therefore shows the styled unavailable/error state while the external A
 
 ## GitHub Pages Deployment
 
-The source and redesigned build will be published to `cheradey1/dead-lagoon-site/main`. The final Git commit SHA will be recorded after publication.
+The redesign was published to `cheradey1/dead-lagoon-site/main`.
+
+Git commit: `ceab7377fc530a24dd731111a9edbe6698b5f972`
