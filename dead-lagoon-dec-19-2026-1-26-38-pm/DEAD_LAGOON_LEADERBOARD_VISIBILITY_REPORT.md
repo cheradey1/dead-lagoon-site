@@ -1,24 +1,26 @@
-# DEAD LAGOON — Leaderboard Visibility Report
+# DEAD LAGOON - Leaderboard Visibility Report
 
 Дата перевірки: 2026-12-27
 
 ## Причина проблеми
 
-Публічний репозиторій GitHub Pages містив застарілий bundle і не містив поточний `LeaderboardPage.tsx`, маршрут `#leaderboard`, посилання навігації та повний поточний набір вихідних файлів. Пряме відкриття `/#leaderboard` завантажувало головну сторінку, а публічний JS не містив рядків Leaderboard.
+Published GitHub Pages repository did not contain the current `LeaderboardPage.tsx`, `#leaderboard` route, leaderboard navigation links, or the full current source set. The live JavaScript bundle did not contain `Leaderboard` and direct `/#leaderboard` loading rendered the old home page.
 
-У цьому стані останній успішний deployment від 2026-12-21 публікував стару версію сайту.
+The old successful deployment was:
+
+- commit `982fef6921a550508100d7b3e32e260701474366`
+- run `50819037109`
 
 ## Виправлення
 
-- Синхронізовано поточний набір `src/` у репозиторій GitHub Pages.
-- Підтверджено та опубліковано hash-route `#leaderboard` у `src/App.tsx`.
-- Підтверджено посилання Leaderboard у desktop/mobile навігації `src/components/Navbar.tsx`.
-- Підтверджено посилання Footer на `#leaderboard` у `src/components/Footer.tsx`.
-- Додано/оновлено адаптивну desktop-таблицю та mobile-картки у `src/components/LeaderboardPage.tsx`.
-- Додано зрозуміле повідомлення для HTTP 404: «The global leaderboard is temporarily unavailable. Please try again later.»
-- Налаштовано build-time змінну `VITE_PROGRESSION_API_ORIGIN` у GitHub Actions workflow.
-- Виправлено несумісність lockfile та `esbuild` для чистого `npm ci` deployment.
-- Збережено існуючі legal routes, інші секції та адаптивну верстку.
+- Synced the current source tree to `cheradey1/dead-lagoon-site`.
+- Verified `src/App.tsx` handles `#leaderboard`.
+- Added/verified Leaderboard links in desktop and mobile `Navbar`.
+- Verified the Footer routes to `#leaderboard`.
+- Added a clear HTTP 404 unavailable state in `LeaderboardPage`.
+- Configured `VITE_PROGRESSION_API_ORIGIN` as a GitHub Actions repository variable.
+- Preserved desktop table and mobile card layouts.
+- Updated `package.json` and `package-lock.json` so GitHub Actions can complete `npm ci`.
 
 ## Змінені файли
 
@@ -30,29 +32,60 @@
 - `dead-lagoon-dec-19-2026-1-26-38-pm/package-lock.json`
 - `.github/workflows/deploy.yml`
 
-## Git коміти
+## Git commit
 
-- Leaderboard visibility commit: `21cebee6b64cc2d11a0297ce47622abf3f7fee86`
-- Full source synchronization commit: `4100313244e88be191e04fb0dfe3b819ea874b86`
-- Dependency lock correction commit: буде оновлено після цього commit
+Feature/source commit: `4100313244e88be191e04fb0dfe3b819ea874b86`
 
-## API і помилки
-
-Прямий production API перевірено раніше: поточний endpoint `GET https://api.13.140.170.88.sslip.io/v1/leaderboard?page=1&pageSize=50` повертає HTTP 404.
-
-Сторінка не створює фейкових гравців і не підставляє тестові дані. Для 404 показується зрозуміле тимчасове повідомлення з можливістю retry.
+Dependency/report commit: `b902f0d322e30addd4829d310add0738576c23bd`
 
 ## GitHub Pages deployment
 
-Перший новий run `52104462093` не пройшов через відсутні поточні source-файли в published-репозиторії.
-Після повної синхронізації run `52104629946` не пройшов через несинхронізований npm lockfile. Lockfile тепер оновлено сумісною версією esbuild.
-Фінальний deployment статус і GitHub Actions run будуть доповнені після успішного run.
+Status: successful
 
-## Перевірка маршруту
+- Run `52104854689`: successful, commit `b902f0d322e30addd4829d310add0738576c23bd`
+- API-origin redeploy run `52105059836`: successful, workflow dispatch, live build completed
 
-До виправлення пряме відкриття `/#leaderboard` показувало головну сторінку без Leaderboard, що підтверджено браузерним snapshot і відсутністю рядків Leaderboard у live bundle.
-Після успішного deployment пряме відкриття буде перевірено повторно в desktop/mobile viewport.
+Deployment URL: `https://cheradey1.github.io/dead-lagoon-site/`
 
-## Перевірка мобільної версії
+## Direct route result
 
-Код Leaderboard зберігає окрему mobile-карткову верстку для viewport нижче `md` та desktop таблицю для ширини `md` і вище. Фінальна візуальна перевірка очікує успішного deployment.
+Direct URL: `https://cheradey1.github.io/dead-lagoon-site/#leaderboard`
+
+Result: passed. The published page renders `Global Leaderboard` and no longer falls back to the home-page content.
+
+The live bundle now includes `Global Leaderboard`, `leaderboard`, and the unavailable state.
+
+## API result
+
+The production leaderboard endpoint is not browser-accessible from GitHub Pages because the current API response lacks CORS `Access-Control-Allow-Origin` for `https://cheradey1.github.io`.
+
+Browser result:
+
+- request: `GET https://api.13.140.170.88.sslip.io/v1/leaderboard?page=1&pageSize=50`
+- console: CORS policy blocked; no `Access-Control-Allow-Origin` header
+- page state: `Leaderboard unavailable`
+- message: `The leaderboard is unavailable because the network or server could not be reached.`
+- Retry control: present
+
+No fake players or test statistics were added.
+
+The frontend also has explicit handling for HTTP 404:
+
+`The global leaderboard is temporarily unavailable. Please try again later.`
+
+## Mobile result
+
+Verified at viewport `390 x 844`.
+
+Result:
+
+- direct hash route renders;
+- mobile navigation drawer is available;
+- leaderboard heading and unavailable state render in the narrow layout;
+- Retry control and Footer remain accessible;
+- no desktop table overflow is present;
+- the mobile card layout remains implemented for successful API responses.
+
+## JavaScript console
+
+No application JavaScript exception was observed. The relevant live API issue is a browser CORS network error from the production API origin. Existing third-party media warnings, including YouTube codec/request warnings, are unrelated to the leaderboard route.
