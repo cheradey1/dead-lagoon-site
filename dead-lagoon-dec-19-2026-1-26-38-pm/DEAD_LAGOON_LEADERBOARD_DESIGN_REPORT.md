@@ -76,3 +76,14 @@ The page therefore shows the styled unavailable/error state while the external A
 The redesign was published to `cheradey1/dead-lagoon-site/main`.
 
 Git commit: `ceab7377fc530a24dd731111a9edbe6698b5f972`
+
+Deployment run: `52107419873`
+
+Status: successful
+
+## Direct and Mobile Verification
+
+- Direct hash route `/#leaderboard`: passed.
+- Desktop Hall of Fame structure: verified through local success-state interception.
+- Mobile viewport `390 x 844`: passed for the redesigned error/loading and responsive structure.
+- The live API remains CORS-blocked, so the live mobile result correctly shows the tactical unavailable panel rather than fabricated rankings.
