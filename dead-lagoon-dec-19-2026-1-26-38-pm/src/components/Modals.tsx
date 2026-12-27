@@ -7,7 +7,6 @@ import {
   NewsItem,
   SUPPLIED_ASSETS,
 } from '../data/gameContent';
-import { LegalDocKey } from './Footer';
 import { ShortsPlayer } from './ShortsPlayer';
 
 interface StatusModalProps {
@@ -236,45 +235,16 @@ export function LightboxModal({ frame, onClose, onSelectFrame }: LightboxModalPr
   );
 }
 
-const LEGAL_COPY: Record<LegalDocKey, { title: string; paragraphs: string[] }> = {
-  privacy: {
-    title: 'Privacy Policy (External Game Document)',
-    paragraphs: [
-      'This marketing website is a separate presentation project and does not alter or replace the official Dead Lagoon legal documents.',
-      'No personal account credentials, Google Play billing tokens, or backend game records are collected or stored on this website.',
-    ],
-  },
-  terms: {
-    title: 'Terms of Service (External Game Document)',
-    paragraphs: [
-      'This marketing website is a separate presentation project and does not modify Dead Lagoon’s official Terms of Service or Google Play configuration.',
-      'Refer to the official game release documentation for binding service terms.',
-    ],
-  },
-  'delete-account': {
-    title: 'Delete Account (External Game Document)',
-    paragraphs: [
-      'Account management and deletion requests are handled through the official Dead Lagoon game backend and support documentation.',
-      'This informational website does not host player accounts or store user gameplay data.',
-    ],
-  },
-};
-
 interface ReaderModalProps {
   article: NewsItem | null;
-  legalDoc: LegalDocKey | null;
   onClose: () => void;
 }
 
-export function ReaderModal({ article, legalDoc, onClose }: ReaderModalProps) {
-  if (!article && !legalDoc) return null;
+export function ReaderModal({ article, onClose }: ReaderModalProps) {
+  if (!article) return null;
 
-  const title = article ? article.title : legalDoc ? LEGAL_COPY[legalDoc].title : '';
-  const paragraphs = article
-    ? article.body
-    : legalDoc
-      ? LEGAL_COPY[legalDoc].paragraphs
-      : [];
+  const title = article.title;
+  const paragraphs = article.body;
 
   return (
     <div
